@@ -1,27 +1,19 @@
-// 1. Initialize last scroll position
+const header = document.querySelector("header");
 
-// 2. Get the header element
+if (header) {
+  let lastScrollY = window.scrollY;
+  const scrollThreshold = 8;
 
-// 3. Listen for scroll events
-      // 3.1 Get current scroll position
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    const difference = currentScrollY - lastScrollY;
 
-      // 3.2 Determine scroll direction
-          // 3.2.1 Scrolling down → hide header
-          // 3.2.2 Scrolling up → show header
-
-      // 3.3 Update last scroll position
-
-let header=document.querySelector('header');
-
-let lastScrollPosition=0;
-
-window.addEventListener('scroll',function(){
-  const currentScrollPosition=this.window.scrollY;
-
-  if(currentScrollPosition>lastScrollPosition){
-    header.classList.add('hidden');
-  }else{
-    header.classList.remove('hidden');
-  }
-  lastScrollPosition=currentScrollPosition;
-});
+    // Keep the navigation visible near the top of the page.
+    if (currentScrollY <= 80) {
+      header.classList.remove("hidden");
+    } else if (Math.abs(difference) >= scrollThreshold) {
+      header.classList.toggle("hidden", difference > 0);
+      lastScrollY = currentScrollY;
+    }
+  }, { passive: true });
+}
