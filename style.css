@@ -19,14 +19,14 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 padding: 20px 50px;
-transition: top 0.4s ease;
+transition: transform 0.3s ease;
 z-index: 1000;
 }
 
 /* ====== Hidden state of the header ====== */
 header.hidden {
 /* Move header out of view */
-top: -100px;
+transform: translateY(-100%);
 
 }
 
@@ -236,3 +236,9 @@ nav ul {
 }
 
 
+
+
+@media (prefers-reduced-motion: reduce) {
+  header { transition: none; }
+  .hero-left img { animation: none; }
+}
